@@ -39,3 +39,10 @@ jobs:
           git commit -m "Update jobs for $(TZ=Asia/Dhaka date +%F) (automated)"
           git pull --rebase
           git push
+      - name: Send premium mail
+        if: github.event_name == 'schedule'
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          SUBSCRIBERS: ${{ secrets.SUBSCRIBERS }}
+        run: python3 mail.py
