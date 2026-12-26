@@ -1,0 +1,19 @@
+{
+  "feeds": ["himalayas", "jobicy"],
+  "boards": [
+    {"system": "lever", "slug": "fieldnation", "company": "Field Nation"},
+    {"system": "lever", "slug": "lalamove", "company": "Lalamove"},
+    {"system": "lever", "slug": "getwingapp", "company": "Wing Assistant"},
+    {"system": "ashby", "slug": "Commure", "company": "Commure"},
+    {"system": "greenhouse", "slug": "applytopopulate", "company": "Populate"},
+    {"system": "greenhouse", "slug": "speechify", "company": "Speechify"},
+    {"system": "workable", "slug": "dsinnovators", "company": "Dynamic Solution Innovators", "home": true},
+    {"system": "workable", "slug": "wateraid", "company": "WaterAid"},
+    {"system": "manatal", "slug": "riseup-labs", "company": "Riseup Labs", "home": true},
+    {"system": "manatal", "slug": "talvette", "company": "Talvette", "home": true},
+    {"system": "manatal", "slug": "quantigoai-2", "company": "Quantigo AI", "home": true},
+    {"system": "manatal", "slug": "tygrlabs-ltd", "company": "TygrLabs", "home": true},
+    {"system": "manatal", "slug": "yeah-global", "company": "Yeah! Global"},
+    {"system": "manatal", "slug": "career141-", "company": "Career141"}
+  ]
+}

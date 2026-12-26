@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আজ কাজ: প্রতিদিনের নতুন চাকরি</title>
+<meta name="description" content="বাংলাদেশ থেকে আবেদন করা যায় এমন চাকরি, প্রতিদিন সকালে নতুন করে সাজানো। New jobs every morning for people in Bangladesh.">
+<meta name="theme-color" content="#d3e4d7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='25' rx='2' fill='%23fff' stroke='%231c2a4a' stroke-width='2'/%3E%3Crect x='4' y='4' width='24' height='8' fill='%23cf2233'/%3E%3Cpath d='M10 20l4 4 8-8' fill='none' stroke='%231c2a4a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#d3e4d7;--wall2:#b4ccbb;--leaf:#fff;--ink:#1c2a4a;--soft:#535f79;--line:#dfe4e1;--red:#cf2233;--tint:#eef4ef;--ok:#0d6b43}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--wall:#15211b;--wall2:#2c4035;--leaf:#1e2b25;--ink:#eaf0ea;--soft:#a9b8af;--line:#33453b;--red:#ff6b74;--tint:#26362e;--ok:#7fd6a9}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,.day,.name{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;line-height:1.2}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header .in{display:flex;align-items:center;gap:20px;padding-block:14px}
+.name{font-size:30px;text-decoration:none;margin-right:auto}
+header a:not(.name){font-weight:500}
+#lang{border:1px solid var(--ink);background:none;border-radius:4px;padding:5px 12px;min-height:40px}
+main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;align-items:start;padding-block:22px 64px}
+.cal{position:sticky;top:26px;margin-top:22px}
+.leaf{position:relative;background:var(--leaf);text-align:center;box-shadow:0 5px 0 -1px var(--leaf),0 6px 0 -1px var(--wall2),0 10px 0 -2px var(--leaf),0 11px 0 -2px var(--wall2),0 24px 26px -18px #1c2a4a66}
+.leaf:before{content:"";display:block;height:20px;background:var(--red)}
+.leaf svg{position:absolute;left:50%;top:-25px;margin-left:-30px;fill:none;stroke:var(--ink);stroke-width:1.5}
+.leaf .month{font-weight:600;padding-top:12px}
+.day{font-size:150px;line-height:1.02;height:138px;margin-top:6px}
+.fri .day,.fri .week{color:var(--red)}
+.week{font-size:25px;font-weight:600}
+.leaf .bn{color:var(--soft);border-top:1px solid var(--line);margin-top:10px;padding:9px}
+.cal p.note{margin-top:30px;color:var(--soft);font-size:16px}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+.lead{font-size:19px;max-width:60ch;margin-top:8px}
+.find{margin-top:24px;display:grid;gap:12px}
+#q{width:100%;min-height:54px;padding:0 18px;border:2px solid var(--ink);background:var(--leaf);border-radius:4px;font-size:18px}
+#q::placeholder{color:var(--soft);opacity:1}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+.set button{background:none;border:1px solid var(--wall2);border-radius:4px;padding:5px 13px;min-height:42px}
+.set button:hover{border-color:var(--ink)}
+.set button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--leaf)}
+.set small{font-size:15px;opacity:.75}
+#count{margin-top:18px;font-weight:500}
+#list h2{font-size:23px;margin:26px 0 8px}
+#list ul{background:var(--leaf)}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:15px 20px;border-top:1px solid var(--line)}
+#list li:first-child{border-top:0}
+h3{font-size:19px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.co{color:var(--soft);overflow-wrap:anywhere}.co b{color:var(--ink);font-weight:500}
+.co span+span:before{content:", "}
+.fresh{color:var(--ok);font-weight:600}
+.act{grid-row:span 2;display:flex;align-items:center;gap:6px}
+.act a{background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:4px;padding:8px 18px;min-height:44px;display:flex;align-items:center}
+.act a:hover{background:#a91526}
+.act button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.act svg{width:21px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}.act [aria-pressed=true] svg{fill:var(--ink)}
+.src{font-size:15px;color:var(--soft)}
+#more{margin-top:20px;width:100%;min-height:52px;border:2px solid var(--ink);background:none;border-radius:4px;font-weight:600}
+.none{background:var(--leaf);padding:28px 20px}
+#plans{background:var(--ink);color:var(--leaf);padding-block:62px}
+@media (prefers-color-scheme:dark){#plans{background:#0d1511;color:var(--ink)}.act a{color:#1c0a0c}.act a:hover{background:#ff8f96}}
+#plans h2,#other h2{font-size:clamp(27px,3.4vw,38px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:28px}
+.two h3{font-size:24px}.two li{padding:9px 0;border-bottom:1px solid #ffffff2e}
+.two p{margin-top:16px}
+.ask{display:inline-flex;align-items:center;min-height:50px;margin-top:18px;padding:8px 22px;background:#fff;color:#1c2a4a;border-radius:4px;font-weight:600;text-decoration:none}
+#other{padding-block:56px}#other ul{margin-top:18px;columns:2;column-gap:44px}
+#other li{break-inside:avoid;padding:9px 0}#other li a{font-weight:600}#other li span{display:block;color:var(--soft)}
+footer{border-top:1px solid var(--wall2);padding-block:26px 44px}footer p{max-width:75ch;margin-bottom:8px}
+@media (max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:26px}
+.cal{position:static;margin-top:8px}.leaf{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;column-gap:20px;padding-bottom:12px}
+.leaf:before{grid-column:1/-1;height:12px}.leaf svg{display:none}.day{grid-row:2/5;font-size:84px;height:88px;margin:0;padding-left:20px;min-width:112px}
+.leaf .month{order:0;padding-top:10px}.week{font-size:21px;line-height:1.3}.leaf .bn{border:0;margin:0;padding:0}.cal p.note{display:none}
+.two{grid-template-columns:1fr;gap:34px}#other ul{columns:1}}
+@media (max-width:560px){header .in{gap:14px}.name{font-size:26px}#list li{grid-template-columns:1fr;padding:15px 16px}.act{grid-row:auto;margin-top:6px}
+.set{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.set button{flex:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="name" href="#top" data-t="name"></a><a href="#plans" data-t="navPlan"></a><button id="lang" type="button"></button></div></header>
+<main class="in" id="top">
+<aside class="cal"><div class="leaf" id="leaf"><svg width="60" height="27" aria-hidden="true"><path d="M4 26 30 4l26 22"/><circle cx="30" cy="4" r="2.5" fill="currentColor"/></svg><p class="day"></p><p class="month"></p><p class="week"></p><p class="bn"></p></div><p class="note" data-t="note"></p></aside>
+<div>
+<h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+<div class="find">
+<input id="q" type="search" autocomplete="off">
+<div class="set" id="where" role="group"></div>
+<div class="set" id="cats" role="group"></div>
+</div>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<button id="more" type="button" data-t="more"></button>
+<noscript><p class="none">তালিকা দেখতে ব্রাউজারে JavaScript চালু করুন। Turn on JavaScript to see the list.</p></noscript>
+</div>
+</main>
+<section id="plans"><div class="in"><h2 data-t="planH"></h2>
+<div class="two"><div><h3 data-t="freeH"></h3><ul data-l="free"></ul></div>
+<div><h3 data-t="proH"></h3><ul data-l="pro"></ul><p data-t="proNote"></p><a class="ask" data-t="ask" href="mailto:shanto281975@gmail.com?subject=Aaj%20Kaaj%20Premium"></a></div></div></div></section>
+<section id="other"><div class="in"><h2 data-t="otherH"></h2><ul id="links"></ul></div></section>
+<footer><div class="in"><p data-t="foot1"></p><p data-t="foot2"></p><p><a href="https://shanto070.github.io/portfolio/" data-t="by"></a></p></div></footer>
+<script type="application/json" id="data">%DATA%</script>
+<script>
+const {day,jobs}=JSON.parse(document.getElementById('data').textContent),$=s=>document.querySelector(s);
+const D=new Date(day+'T00:00:00Z'),STEP=30;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const T={bn:{name:'আজ কাজ',navPlan:'প্রিমিয়াম',lang:'English',h1:'আজকের চাকরি, এক পাতায়',
+lead:'বাংলাদেশ থেকে আবেদন করা যায় এমন চাকরি। প্রতিদিন সকালে তালিকা নতুন হয়, আর আবেদন হয় সরাসরি মূল পোস্টে।',
+note:'প্রতিটি চাকরি নেওয়া হয় কোম্পানির নিজের চাকরির পাতা অথবা অনুমোদিত চাকরির তালিকা থেকে।',
+q:'পদ, স্কিল বা কোম্পানির নাম লিখুন',all:'সব',office:'বাংলাদেশে অফিস',remote:'ঘরে বসে',fresher:'ফ্রেশারদের জন্য',saved:'সেভ করা',
+count:n=>`${n}টি চাকরি পাওয়া গেছে`,none:'এই বাছাইয়ে কোনো চাকরি নেই। অন্য শব্দ লিখুন, অথবা "সব" চাপুন।',noneSaved:'এখনো কিছু সেভ করেননি। চাকরির পাশের চিহ্নে চাপলে এখানে জমা থাকবে।',
+more:'আরও চাকরি দেখুন',today:'আজ',yesterday:'গতকাল',open:'এখন খোলা, তারিখ দেওয়া নেই',apply:'আবেদন',save:'সেভ করুন',tag:'ফ্রেশার',home:'ঘরে বসে',homebd:'বাংলাদেশ থেকে ঘরে বসে',see:'জায়গা পোস্টে দেখুন',via:'উৎস:',
+planH:'কী ফ্রি, কী প্রিমিয়াম',freeH:'ফ্রি',proH:'প্রিমিয়াম, শিগগিরই আসছে',
+free:['প্রতিদিনের পুরো চাকরির তালিকা','খোঁজা, বাছাই আর ফ্রেশারদের আলাদা তালিকা','পছন্দের চাকরি সেভ করে রাখা','সরাসরি মূল পোস্টে আবেদন'],
+pro:['আপনার স্কিল মিলিয়ে প্রতিদিন সকালে ইমেইলে বাছাই করা চাকরি','পছন্দের কোম্পানি নতুন পোস্ট দিলে পরের সকালেই খবর','কোন ধরনের চাকরি বাড়ছে, তার সাপ্তাহিক হিসাব'],
+proNote:'এখনো টাকা নেওয়া শুরু হয়নি। আগ্রহ থাকলে জানিয়ে রাখুন, চালু হলে আগে খবর পাবেন।',ask:'চালু হলে আমাকে জানান',
+otherH:'সরকারি আর ব্যাংকের চাকরি কোথায় দেখবেন',
+foot1:'আবেদন করার আগে মূল পোস্ট পড়ে নিন। চাকরির জন্য কেউ আগে টাকা চাইলে দেবেন না।',
+foot2:'রিমোট চাকরির তথ্য দেয় <a href="https://himalayas.app">Himalayas</a> আর <a href="https://jobicy.com">Jobicy</a>। বাকিগুলো কোম্পানিগুলোর নিজেদের পাতা থেকে।',by:'বানিয়েছেন শাহরিয়ার কবির শান্ত',
+cats:{software:'সফটওয়্যার',qa:'টেস্টিং',data:'ডেটা',it:'আইটি ও ক্লাউড',design:'ডিজাইন',finance:'হিসাব ও ফাইন্যান্স',marketing:'মার্কেটিং ও সেলস',support:'কাস্টমার সাপোর্ট',office:'এইচআর ও অফিস',other:'অন্যান্য'}},
+en:{name:'Aaj Kaaj',navPlan:'Premium',lang:'বাংলা',h1:'Today’s jobs on one page',
+lead:'Jobs you can apply for from Bangladesh. The list is renewed every morning, and you always apply on the original post.',
+note:'Every job comes from a company’s own careers page or from a job feed that allows it.',
+q:'Search a role, skill or company',all:'All',office:'Office in Bangladesh',remote:'Remote',fresher:'For freshers',saved:'Saved',
+count:n=>`${n} jobs found`,none:'No job matches this. Try another word, or choose All.',noneSaved:'Nothing saved yet. Press the bookmark next to a job to keep it here.',
+more:'Show more jobs',today:'Today',yesterday:'Yesterday',open:'Open now, no date given',apply:'Apply',save:'Save',tag:'Fresher',home:'Remote',homebd:'Remote from Bangladesh',see:'See the post for the place',via:'Source:',
+planH:'What is free and what is premium',freeH:'Free',proH:'Premium, coming soon',
+free:['The full job list every day','Search, filters and a list for freshers','Save the jobs you like','Apply directly on the original post'],
+pro:['Jobs that match your skills in your inbox every morning','News the next morning when a company you follow posts a job','A weekly count of which kinds of jobs are growing'],
+proNote:'No payments are taken yet. Tell us if you are interested and you will hear first.',ask:'Tell me when it opens',
+otherH:'Where to find government and bank jobs',
+foot1:'Read the original post before you apply. Never pay anyone in advance for a job.',
+foot2:'Remote jobs come from <a href="https://himalayas.app">Himalayas</a> and <a href="https://jobicy.com">Jobicy</a>. The rest come from the companies’ own pages.',by:'Made by Shahariyar Kabir Shanto',
+cats:{software:'Software',qa:'Testing',data:'Data',it:'IT and cloud',design:'Design',finance:'Accounts and finance',marketing:'Marketing and sales',support:'Customer support',office:'HR and office',other:'Other'}}};
+const LINKS=[['https://erecruitment.bb.org.bd/','Bangladesh Bank e-Recruitment',{bn:'বাংলাদেশ ব্যাংক ও সরকারি ব্যাংকের নিয়োগ',en:'Bangladesh Bank and state-owned banks'}],
+['https://alljobs.teletalk.com.bd/','Teletalk All Jobs',{bn:'সরকারি চাকরির অনলাইন আবেদন',en:'Online applications for government jobs'}],
+['https://bpsc.gov.bd/','BPSC',{bn:'বিসিএস ও পিএসসির বিজ্ঞপ্তি',en:'BCS and Public Service Commission notices'}],
+['https://bdjobs.com/','Bdjobs',{bn:'দেশের সব ধরনের বেসরকারি চাকরি',en:'Private jobs of every kind in Bangladesh'}]];
+let lang=store.get('lang','bn'),where='all',cat='',shown=STEP,saved=new Set(store.get('saved',[]));
+const num=n=>lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
+const fmt=(d,o)=>new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB',{timeZone:'UTC',calendar:'gregory',...o}).format(d);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function bangla(d){ // the calendar used in Bangladesh since 2019: six months of 31 days, five of 30, Falgun of 29 or 30
+  const y=d.getUTCFullYear(),start=d>=Date.UTC(y,3,14)?y:y-1,leap=new Date(Date.UTC(start+1,1,29)).getUTCMonth()===1;
+  let n=Math.round((d-Date.UTC(start,3,14))/864e5),m=0;const len=[31,31,31,31,31,31,30,30,30,30,leap?30:29,30];
+  while(n>=len[m])n-=len[m++];return[n+1,m,start-593]}
+const MON={bn:['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'],en:['Boishakh','Joishtho','Asharh','Srabon','Bhadro','Ashwin','Kartik','Ogrohayon','Poush','Magh','Falgun','Choitro']};
+function calendar(){const l=$('#leaf'),[d,m,y]=bangla(D);l.classList.toggle('fri',D.getUTCDay()===5);
+  l.querySelector('.day').textContent=num(D.getUTCDate());l.querySelector('.month').textContent=fmt(D,{month:'long'})+' '+num(D.getUTCFullYear());
+  l.querySelector('.week').textContent=fmt(D,{weekday:'long'});l.querySelector('.bn').textContent=`${num(d)} ${MON[lang][m]} ${num(y)}`}
+const inWhere=(j,w)=>w==='all'||(w==='office'?!j.remote:w==='remote'?j.remote:w==='fresher'?j.fresher:saved.has(j.id));
+const words=()=>$('#q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+const hit=(j,w)=>{const s=(j.title+' '+j.company+' '+j.place+' '+T.en.cats[j.cat]+' '+T.bn.cats[j.cat]).toLowerCase();return w.every(x=>s.includes(x))};
+function group(j){const d=j.posted||j.first;if(!d)return T[lang].open;const n=Math.round((D-new Date(d+'T00:00:00Z'))/864e5);
+  return n<=0?T[lang].today:n===1?T[lang].yesterday:fmt(new Date(d+'T00:00:00Z'),{day:'numeric',month:'long',...(n>300?{year:'numeric'}:{})})}
+function row(j){const t=T[lang],li=el('li'),a=el('div'),c=el('p','co');a.append(el('h3','',j.title));a.firstChild.lang='en';
+  const b=el('b','',j.company);b.lang='en';const s=el('span');s.append(b);c.append(s);
+  c.append(el('span','',j.remote?(j.place==='Bangladesh'?t.homebd:t.home):j.place||t.see));if(j.kind)c.append(el('span','',j.kind));if(j.pay)c.append(el('span','',j.pay));
+  if(j.fresher)c.append(el('span','fresh',t.tag));a.append(c);
+  if(j.source!==j.company){const p=el('p','src',t.via+' '),x=el('a','',j.source);x.href=j.url;x.target='_blank';x.rel='noopener';p.append(x);a.append(p)}
+  const act=el('div','act'),go=el('a','',t.apply),k=el('button');go.href=j.url;go.target='_blank';go.rel='noopener';go.setAttribute('aria-label',t.apply+': '+j.title);
+  k.type='button';k.setAttribute('aria-pressed',saved.has(j.id));k.setAttribute('aria-label',t.save+': '+j.title);k.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
+  k.onclick=()=>{saved.has(j.id)?saved.delete(j.id):saved.add(j.id);store.set('saved',[...saved]);k.setAttribute('aria-pressed',saved.has(j.id));if(where==='saved')list();else chips()};
+  act.append(go,k);li.append(a,act);return li}
+function chips(){const t=T[lang],w=words(),mk=(box,items,cur,pick)=>{box.replaceChildren(...items.map(([k,label,n])=>{const b=el('button','',label+' ');b.type='button';b.append(el('small','',num(n)));b.dataset.k=k;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{pick(k);shown=STEP;list();box.querySelector(`[data-k="${k}"]`)?.focus()};return b}))};
+  const base=jobs.filter(j=>hit(j,w));
+  mk($('#where'),['all','office','remote','fresher','saved'].map(k=>[k,t[k],base.filter(j=>inWhere(j,k)&&(!cat||j.cat===cat)).length]),where,k=>where=k);
+  const here=base.filter(j=>inWhere(j,where));
+  mk($('#cats'),Object.keys(t.cats).map(k=>[k,t.cats[k],here.filter(j=>j.cat===k).length]).filter(x=>x[2]||x[0]===cat),cat,k=>cat=cat===k?'':k)}
+function list(){const t=T[lang],w=words(),got=jobs.filter(j=>inWhere(j,where)&&(!cat||j.cat===cat)&&hit(j,w)),box=$('#list');box.replaceChildren();let last,ul;
+  for(const j of got.slice(0,shown)){const g=group(j);if(g!==last){box.append(el('h2','',g));ul=el('ul');box.append(ul);last=g}ul.append(row(j))}
+  if(!got.length)box.append(el('p','none',where==='saved'&&!saved.size?t.noneSaved:t.none));
+  $('#count').textContent=t.count(num(got.length));$('#more').hidden=got.length<=shown;chips()}
+function speak(){const t=T[lang];document.documentElement.lang=lang;document.title=lang==='bn'?'আজ কাজ: প্রতিদিনের নতুন চাকরি':'Aaj Kaaj: new jobs every day';
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(e=>e.replaceChildren(...t[e.dataset.l].map(x=>el('li','',x))));
+  $('#lang').textContent=t.lang;$('#q').placeholder=t.q;$('#q').setAttribute('aria-label',t.q);
+  $('#links').replaceChildren(...LINKS.map(([u,n,x])=>{const li=el('li'),a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';li.append(a,el('span','',x[lang]));return li}));calendar();list()}
+$('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';store.set('lang',lang);speak()};
+$('#q').oninput=()=>{shown=STEP;list()};
+$('#more').onclick=()=>{const n=shown;shown+=STEP;list();$('#list').querySelectorAll('.act a')[n]?.focus()};
+speak();
+</script>
+</body>
+</html>
