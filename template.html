@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>আজ কাজ: প্রতিদিনের নতুন চাকরি</title>
-<meta name="description" content="বাংলাদেশ থেকে আবেদন করা যায় এমন চাকরি, প্রতিদিন সকালে নতুন করে সাজানো। New jobs every morning for people in Bangladesh.">
-<link rel="canonical" href="https://aaj-kaaj.pages.dev/">
+<title>%TITLE%</title>
+<meta name="description" content="%DESC%">
+<meta name="google-site-verification" content="o6iRTd8zVoLLE7-7XLKht3KnkBxKEI_rhVosS0Onnmo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="আজ কাজ">
+<meta property="og:title" content="%TITLE%">
+<meta property="og:description" content="%DESC%">
+<meta property="og:url" content="%CANON%">
+<meta property="og:image" content="https://aaj-kaaj.pages.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="%CANON%">
 <script>if(location.hostname==='shanto070.github.io')location.replace('https://aaj-kaaj.pages.dev/'+location.hash)</script>
 <meta name="theme-color" content="#d3e4d7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='25' rx='2' fill='%23fff' stroke='%231c2a4a' stroke-width='2'/%3E%3Crect x='4' y='4' width='24' height='8' fill='%23cf2233'/%3E%3Cpath d='M10 20l4 4 8-8' fill='none' stroke='%231c2a4a' stroke-width='3'/%3E%3C/svg%3E">
@@ -38,7 +48,7 @@ main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;align-items
 .fri .day,.fri .week{color:var(--red)}
 .week{font-size:25px;font-weight:600}
 .leaf .bn{color:var(--soft);border-top:1px solid var(--line);margin-top:10px;padding:9px}
-.cal p.note{margin-top:30px;color:var(--soft);font-size:16px}
+.cal p.note{margin-top:30px;color:var(--soft);font-size:16px}.cal p.note+p.note{margin-top:14px;color:var(--ink);font-weight:500}
 h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
 .lead{font-size:19px;max-width:60ch;margin-top:8px}
 .find{margin-top:24px;display:grid;gap:12px}
@@ -77,13 +87,13 @@ h3{font-size:19px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .tick{display:flex;gap:10px;align-items:center;margin-top:18px}.tick input{width:22px;height:22px}#buy button{border:0;cursor:pointer}#buy p{margin-top:14px}
 @media (max-width:560px){.fields{grid-template-columns:1fr}}
 .ask{display:inline-flex;align-items:center;min-height:50px;margin-top:18px;padding:8px 22px;background:#fff;color:#1c2a4a;border-radius:4px;font-weight:600;text-decoration:none}
-#other{padding-block:56px}#other ul{margin-top:18px;columns:2;column-gap:44px}
+#other{padding-block:56px}.kh{margin-top:48px}#kinds{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px}#kinds a{padding:8px 0;font-weight:500}#other ul{margin-top:18px;columns:2;column-gap:44px}
 #other li{break-inside:avoid;padding:9px 0}#other li a{font-weight:600}#other li span{display:block;color:var(--soft)}
 footer{border-top:1px solid var(--wall2);padding-block:26px 44px}footer p{max-width:75ch;margin-bottom:8px}
 @media (max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:26px}
 .cal{position:static;margin-top:8px}.leaf{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;column-gap:20px;padding-bottom:12px}
 .leaf:before{grid-column:1/-1;height:12px}.leaf svg{display:none}.day{grid-row:2/5;font-size:84px;height:88px;margin:0;padding-left:20px;min-width:112px}
-.leaf .month{order:0;padding-top:10px}.week{font-size:21px;line-height:1.3}.leaf .bn{border:0;margin:0;padding:0}.cal p.note{display:none}
+.leaf .month{order:0;padding-top:10px}.week{font-size:21px;line-height:1.3}.leaf .bn{border:0;margin:0;padding:0}.cal p.note:not(#seen){display:none}.cal p.note{margin-top:22px}
 .two{grid-template-columns:1fr;gap:34px}#other ul{columns:1}}
 @media (max-width:560px){header .in{gap:14px}.name{font-size:26px}#list li{grid-template-columns:1fr;padding:15px 16px}.act{grid-row:auto;margin-top:6px}
 .set{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.set button{flex:none}}
@@ -91,20 +101,19 @@ footer{border-top:1px solid var(--wall2);padding-block:26px 44px}footer p{max-wi
 </style>
 </head>
 <body>
-<header><div class="in"><a class="name" href="#top" data-t="name"></a><a href="#plans" data-t="navPlan"></a><button id="lang" type="button"></button></div></header>
+<header><div class="in"><a class="name" href="/" data-t="name"></a><a href="#plans" data-t="navPlan"></a><button id="lang" type="button"></button></div></header>
 <main class="in" id="top">
-<aside class="cal"><div class="leaf" id="leaf"><svg width="60" height="27" aria-hidden="true"><path d="M4 26 30 4l26 22"/><circle cx="30" cy="4" r="2.5" fill="currentColor"/></svg><p class="day"></p><p class="month"></p><p class="week"></p><p class="bn"></p></div><p class="note" data-t="note"></p></aside>
+<aside class="cal"><div class="leaf" id="leaf"><svg width="60" height="27" aria-hidden="true"><path d="M4 26 30 4l26 22"/><circle cx="30" cy="4" r="2.5" fill="currentColor"/></svg><p class="day"></p><p class="month"></p><p class="week"></p><p class="bn"></p></div><p class="note" data-t="note"></p><p class="note" id="seen" hidden></p></aside>
 <div>
-<h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+<h1 data-t="h1">%H1%</h1><p class="lead" data-t="lead"></p>
 <div class="find">
 <input id="q" type="search" autocomplete="off">
 <div class="set" id="where" role="group"></div>
 <div class="set" id="cats" role="group"></div>
 </div>
 <p id="count" aria-live="polite"></p>
-<div id="list"></div>
+<div id="list">%ROWS%</div>
 <button id="more" type="button" data-t="more"></button>
-<noscript><p class="none">তালিকা দেখতে ব্রাউজারে JavaScript চালু করুন। Turn on JavaScript to see the list.</p></noscript>
 </div>
 </main>
 <section id="plans"><div class="in"><h2 data-t="planH"></h2>
@@ -114,42 +123,42 @@ footer{border-top:1px solid var(--wall2);padding-block:26px 44px}footer p{max-wi
 <div class="fields"><label><span data-t="fName"></span><input name="name" autocomplete="name" required></label><label><span data-t="fMail"></span><input name="email" type="email" autocomplete="email" required></label>
 <label><span data-t="fSkill"></span><input name="skills" required></label><label><span data-t="fComp"></span><input name="companies"></label><label><span data-t="fTrx"></span><input name="trx" autocapitalize="characters" pattern="[A-Za-z0-9]{8,12}" required></label></div>
 <label class="tick"><input type="checkbox" name="fresher"><span data-t="fFresh"></span></label><button class="ask" data-t="send"></button><p data-t="buyNote"></p></form></div></section>
-<section id="other"><div class="in"><h2 data-t="otherH"></h2><ul id="links"></ul></div></section>
+<section id="other"><div class="in"><h2 data-t="otherH"></h2><ul id="links"></ul><h2 class="kh" data-t="kindsH"></h2><nav id="kinds">%KINDS%</nav></div></section>
 <footer><div class="in"><p data-t="foot1"></p><p data-t="foot2"></p><p><a href="https://shanto070.github.io/portfolio/" data-t="by"></a></p></div></footer>
 <script type="application/json" id="data">%DATA%</script>
 <script>
 const {day,jobs}=JSON.parse(document.getElementById('data').textContent),$=s=>document.querySelector(s);
-const PRO=%PREMIUM%,D=new Date(day+'T00:00:00Z'),STEP=30;
+const PRO=%PREMIUM%,PAGE=%PAGE%,D=new Date(day+'T00:00:00Z'),STEP=30;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const T={bn:{name:'আজ কাজ',navPlan:'প্রিমিয়াম',lang:'English',h1:'আজকের চাকরি, এক পাতায়',
-lead:'বাংলাদেশ থেকে আবেদন করা যায় এমন চাকরি। প্রতিদিন সকালে তালিকা নতুন হয়, আর আবেদন হয় সরাসরি মূল পোস্টে।',
+lead:'বাংলাদেশ থেকে আবেদন করা যায় এমন চাকরি। প্রতিদিন সকালে তালিকা নতুন হয়। চাকরিটা যেখানে পোস্ট হয়েছে, আবেদনের বোতাম সেখানেই নিয়ে যায়।',
 note:'প্রতিটি চাকরি নেওয়া হয় কোম্পানির নিজের চাকরির পাতা অথবা অনুমোদিত চাকরির তালিকা থেকে।',
 q:'পদ, স্কিল বা কোম্পানির নাম লিখুন',all:'সব',office:'বাংলাদেশে অফিস',remote:'ঘরে বসে',fresher:'ফ্রেশারদের জন্য',saved:'সেভ করা',
 count:n=>`${n}টি চাকরি পাওয়া গেছে`,none:'এই বাছাইয়ে কোনো চাকরি নেই। অন্য শব্দ লিখুন, অথবা "সব" চাপুন।',noneSaved:'এখনো কিছু সেভ করেননি। চাকরির পাশের চিহ্নে চাপলে এখানে জমা থাকবে।',
 more:'আরও চাকরি দেখুন',today:'আজ',yesterday:'গতকাল',open:'এখন খোলা, তারিখ দেওয়া নেই',apply:'আবেদন',save:'সেভ করুন',tag:'ফ্রেশার',home:'ঘরে বসে',homebd:'বাংলাদেশ থেকে ঘরে বসে',world:'ঘরে বসে, যেকোনো দেশ থেকে',see:'জায়গা পোস্টে দেখুন',via:'উৎস:',
 planH:'কী ফ্রি, কী প্রিমিয়াম',freeH:'ফ্রি',proH:'প্রিমিয়াম নিলে যা পাবেন',
-free:['প্রতিদিনের পুরো চাকরির তালিকা','খোঁজা, বাছাই আর ফ্রেশারদের আলাদা তালিকা','পছন্দের চাকরি সেভ করে রাখা','সরাসরি মূল পোস্টে আবেদন'],
+free:['প্রতিদিনের পুরো চাকরির তালিকা','খোঁজা, বাছাই আর ফ্রেশারদের আলাদা তালিকা','পছন্দের চাকরি সেভ করে রাখা','যেখানে পোস্ট হয়েছে, সেখানে যাওয়ার সরাসরি লিংক'],
 pro:[['আপনার স্কিল মিলিয়ে বাছাই করা চাকরি','প্রতিদিন সকালে ইমেইলে, সবচেয়ে বেশি মিলের চাকরি সবার আগে। শত শত পোস্ট ঘাঁটতে হবে না।'],['পছন্দের কোম্পানির খবর','আপনার বেছে দেওয়া কোম্পানি নতুন পোস্ট দিলে পরের সকালেই ইমেইল পাবেন।'],['শুধু আপনার জন্য যা মানায়','ফ্রেশার, অফিস না ঘরে বসে, কোন ধরনের কাজ: যেমন চাইবেন, শুধু তেমন চাকরিই আসবে।'],['চাকরির বাজারের সাপ্তাহিক হিসাব','প্রতি শনিবার জানবেন কোন ধরনের চাকরি বাড়ছে, যাতে সেই স্কিলে সময় দিতে পারেন।']],
 price:(p,m)=>m===12?`বছরে ৳${p}`:`মাসে ৳${p}`,buyH:'প্রিমিয়াম নিন',steps:(n,p)=>[`বিকাশ অ্যাপে <b>Send Money</b> খুলে <b>${n}</b> নম্বরে <b>৳${p}</b> পাঠান।`,'টাকা পাঠানোর পর যে TrxID পাবেন, সেটা কপি করুন।','নিচের ঘরগুলো পূরণ করে পাঠান। টাকা মিলিয়ে দেখে আপনার প্রিমিয়াম চালু করা হবে।'],
 fName:'আপনার নাম',fMail:'যে ইমেইলে চাকরি পাবেন',fSkill:'স্কিল বা পদের নাম, কমা দিয়ে',fComp:'পছন্দের কোম্পানি, না থাকলে খালি রাখুন',fTrx:'বিকাশের TrxID',fFresh:'শুধু ফ্রেশারদের চাকরি চাই',send:'ইমেইলে পাঠান',buyNote:'চাপ দিলে আপনার ইমেইল অ্যাপে লেখা তৈরি হয়ে খুলবে, সেখান থেকে পাঠিয়ে দিন। বিকাশের পিন বা কোড কখনো কাউকে দেবেন না, আমরাও চাইব না।',
 proNote:'প্রিমিয়াম শিগগিরই চালু হচ্ছে, এখনো টাকা নেওয়া শুরু হয়নি। আগ্রহ থাকলে জানিয়ে রাখুন, চালু হলে আগে খবর পাবেন।',ask:'চালু হলে আমাকে জানান',
-otherH:'সরকারি আর ব্যাংকের চাকরি কোথায় দেখবেন',
+otherH:'সরকারি আর ব্যাংকের চাকরি কোথায় দেখবেন',kindsH:'ধরন অনুযায়ী চাকরি',seen:(a,b,c)=>`এ পর্যন্ত ${a} জন সাইটটি দেখেছেন, আজ ${b} জন। আবেদনের বোতামে চাপ পড়েছে ${c} বার।`,
 foot1:'আবেদন করার আগে মূল পোস্ট পড়ে নিন। চাকরির জন্য কেউ আগে টাকা চাইলে দেবেন না।',
 foot2:'রিমোট চাকরির তথ্য দেয় <a href="https://himalayas.app">Himalayas</a> আর <a href="https://jobicy.com">Jobicy</a>। বাকিগুলো কোম্পানিগুলোর নিজেদের পাতা থেকে।',by:'বানিয়েছেন শাহরিয়ার কবির শান্ত',
 cats:{software:'সফটওয়্যার',qa:'টেস্টিং',data:'ডেটা',it:'আইটি ও ক্লাউড',design:'ডিজাইন',finance:'হিসাব ও ফাইন্যান্স',marketing:'মার্কেটিং ও সেলস',support:'কাস্টমার সাপোর্ট',office:'এইচআর ও অফিস',product:'প্রোডাক্ট ও প্রজেক্ট',other:'অন্যান্য'}},
 en:{name:'Aaj Kaaj',navPlan:'Premium',lang:'বাংলা',h1:'Today’s jobs on one page',
-lead:'Jobs you can apply for from Bangladesh. The list is renewed every morning, and you always apply on the original post.',
+lead:'Jobs you can apply for from Bangladesh. The list is renewed every morning. The Apply button takes you to the place where the job was posted.',
 note:'Every job comes from a company’s own careers page or from a job feed that allows it.',
 q:'Search a role, skill or company',all:'All',office:'Office in Bangladesh',remote:'Remote',fresher:'For freshers',saved:'Saved',
 count:n=>`${n} jobs found`,none:'No job matches this. Try another word, or choose All.',noneSaved:'Nothing saved yet. Press the bookmark next to a job to keep it here.',
 more:'Show more jobs',today:'Today',yesterday:'Yesterday',open:'Open now, no date given',apply:'Apply',save:'Save',tag:'Fresher',home:'Remote',homebd:'Remote from Bangladesh',world:'Remote from any country',see:'See the post for the place',via:'Source:',
 planH:'What is free and what is premium',freeH:'Free',proH:'What Premium gives you',
-free:['The full job list every day','Search, filters and a list for freshers','Save the jobs you like','Apply directly on the original post'],
+free:['The full job list every day','Search, filters and a list for freshers','Save the jobs you like','A direct link to where each job was posted'],
 pro:[['Jobs picked for your skills','In your inbox every morning, best matches first, so you do not have to dig through hundreds of posts.'],['News from companies you follow','When a company you chose posts a job, you get an email the next morning.'],['Only what suits you','Fresher jobs, office or remote, the kinds of work you want: nothing else comes in.'],['A weekly look at the job market','Every Saturday you learn which kinds of jobs are growing, so you know which skills to work on.']],
 price:(p,m)=>m===12?`৳${p} a year`:`৳${p} a month`,buyH:'Get Premium',steps:(n,p)=>[`Open <b>Send Money</b> in the bKash app and send <b>৳${p}</b> to <b>${n}</b>.`,'Copy the TrxID you get after sending.','Fill in this form and send it. Your Premium starts once the payment is checked.'],
 fName:'Your name',fMail:'Email address for your jobs',fSkill:'Skills or roles, separated by commas',fComp:'Companies you like, or leave empty',fTrx:'bKash TrxID',fFresh:'I only want fresher jobs',send:'Send by email',buyNote:'This opens your email app with the message ready to send. Never give your bKash PIN or code to anyone. We will never ask for it.',
 proNote:'Premium opens soon and no payments are taken yet. Tell us if you are interested and you will hear first.',ask:'Tell me when it opens',
-otherH:'Where to find government and bank jobs',
+otherH:'Where to find government and bank jobs',kindsH:'Jobs by kind',seen:(a,b,c)=>`${a} people have visited so far, ${b} today. The Apply button has been pressed ${c} times.`,
 foot1:'Read the original post before you apply. Never pay anyone in advance for a job.',
 foot2:'Remote jobs come from <a href="https://himalayas.app">Himalayas</a> and <a href="https://jobicy.com">Jobicy</a>. The rest come from the companies’ own pages.',by:'Made by Shahariyar Kabir Shanto',
 cats:{software:'Software',qa:'Testing',data:'Data',it:'IT and cloud',design:'Design',finance:'Accounts and finance',marketing:'Marketing and sales',support:'Customer support',office:'HR and office',product:'Product and projects',other:'Other'}}};
@@ -157,7 +166,7 @@ const LINKS=[['https://erecruitment.bb.org.bd/','Bangladesh Bank e-Recruitment',
 ['https://alljobs.teletalk.com.bd/','Teletalk All Jobs',{bn:'সরকারি চাকরির অনলাইন আবেদন',en:'Online applications for government jobs'}],
 ['https://bpsc.gov.bd/','BPSC',{bn:'বিসিএস ও পিএসসির বিজ্ঞপ্তি',en:'BCS and Public Service Commission notices'}],
 ['https://bdjobs.com/','Bdjobs',{bn:'দেশের সব ধরনের বেসরকারি চাকরি',en:'Private jobs of every kind in Bangladesh'}]];
-let lang=store.get('lang','bn'),where='all',cat='',shown=STEP,saved=new Set(store.get('saved',[]));
+let lang=store.get('lang','bn'),where=PAGE.where||'all',cat=PAGE.cat||'',shown=STEP,saved=new Set(store.get('saved',[]));
 const num=n=>lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
 const fmt=(d,o)=>new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB',{timeZone:'UTC',calendar:'gregory',...o}).format(d);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -179,7 +188,7 @@ function row(j){const t=T[lang],li=el('li'),a=el('div'),c=el('p','co');a.append(
   c.append(el('span','',j.remote?(j.place==='Bangladesh'?t.homebd:j.place==='Worldwide'?t.world:t.home):j.place||t.see));if(j.kind)c.append(el('span','',j.kind));if(j.pay)c.append(el('span','',j.pay));
   if(j.fresher)c.append(el('span','fresh',t.tag));a.append(c);
   if(j.source!==j.company){const p=el('p','src',t.via+' '),x=el('a','',j.source);x.href=j.url;x.target='_blank';x.rel='noopener';p.append(x);a.append(p)}
-  const act=el('div','act'),go=el('a','',t.apply),k=el('button');go.href=j.url;go.target='_blank';go.rel='noopener';go.setAttribute('aria-label',t.apply+': '+j.title);
+  const act=el('div','act'),go=el('a','',t.apply),k=el('button');go.href=j.url;go.target='_blank';go.rel='noopener';go.onclick=()=>navigator.sendBeacon?.('/api/count','apply');go.setAttribute('aria-label',t.apply+': '+j.title);
   k.type='button';k.setAttribute('aria-pressed',saved.has(j.id));k.setAttribute('aria-label',t.save+': '+j.title);k.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
   k.onclick=()=>{saved.has(j.id)?saved.delete(j.id):saved.add(j.id);store.set('saved',[...saved]);k.setAttribute('aria-pressed',saved.has(j.id));if(where==='saved')list();else chips()};
   act.append(go,k);li.append(a,act);return li}
@@ -192,16 +201,22 @@ function list(){const t=T[lang],w=words(),got=jobs.filter(j=>inWhere(j,where)&&(
   for(const j of got.slice(0,shown)){const g=group(j);if(g!==last){box.append(el('h2','',g));ul=el('ul');box.append(ul);last=g}ul.append(row(j))}
   if(!got.length)box.append(el('p','none',where==='saved'&&!saved.size?t.noneSaved:t.none));
   $('#count').textContent=t.count(num(got.length));$('#more').hidden=got.length<=shown;chips()}
-function speak(){const t=T[lang];document.documentElement.lang=lang;document.title=lang==='bn'?'আজ কাজ: প্রতিদিনের নতুন চাকরি':'Aaj Kaaj: new jobs every day';
-  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(e=>e.replaceChildren(...t[e.dataset.l].map(x=>el('li','',x))));
+function speak(){const t=T[lang];document.documentElement.lang=lang;document.title=PAGE.title?PAGE.title[lang]:lang==='bn'?'আজকের চাকরির খবর, এক পাতায় | আজ কাজ':'Aaj Kaaj: new jobs in Bangladesh every day';
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);if(PAGE.h1)$('h1').textContent=PAGE.h1[lang];document.querySelectorAll('#kinds a').forEach(a=>a.textContent=a.dataset[lang]);document.querySelectorAll('[data-l]').forEach(e=>e.replaceChildren(...t[e.dataset.l].map(x=>el('li','',x))));
   $('#pro').replaceChildren(...t.pro.map(([a,b])=>{const li=el('li');li.append(el('b','',a),el('span','',b));return li}));
   if(PRO.open){const p=lang==='bn'?num(PRO.price.toLocaleString('en-US')):PRO.price.toLocaleString('en-US');$('#price').textContent=t.price(p,PRO.months);$('#steps').innerHTML=t.steps(PRO.bkash,p).map(x=>`<li>${x}</li>`).join('');$('#price').hidden=$('#buy').hidden=false;$('#soon').hidden=true}
   $('#lang').textContent=t.lang;$('#q').placeholder=t.q;$('#q').setAttribute('aria-label',t.q);
-  $('#links').replaceChildren(...LINKS.map(([u,n,x])=>{const li=el('li'),a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';li.append(a,el('span','',x[lang]));return li}));calendar();list()}
+  $('#links').replaceChildren(...LINKS.map(([u,n,x])=>{const li=el('li'),a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';li.append(a,el('span','',x[lang]));return li}));calendar();people();list()}
 $('#lang').onclick=()=>{lang=lang==='bn'?'en':'bn';store.set('lang',lang);speak()};
 $('#q').oninput=()=>{shown=STEP;list()};
 $('#more').onclick=()=>{const n=shown;shown+=STEP;list();$('#list').querySelectorAll('.act a')[n]?.focus()};
 $('#buy').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:shanto281975@gmail.com?subject='+encodeURIComponent('Aaj Kaaj Premium: '+f.get('trx'))+'&body='+encodeURIComponent(['Name: '+f.get('name'),'Email: '+f.get('email'),'Skills: '+f.get('skills'),'Companies: '+f.get('companies'),'Fresher only: '+(f.get('fresher')?'yes':'no'),'TrxID: '+f.get('trx')].join('\n'))};
+let seen;
+function people(){const p=$('#seen');p.hidden=!seen;if(seen)p.textContent=T[lang].seen(num(seen.visitor.total),num(seen.visit.today),num(seen.apply.total))}
+(async()=>{ // one browser counts as one person, and at most once a day; nothing else about the visitor is sent
+  const now=new Date(Date.now()+216e5).toISOString().slice(0,10),last=store.get('visit','');let add='';
+  store.set('visit',now);if(store.get('visit','')===now&&last!==now&&!navigator.webdriver)add=last?'visit':'visitor,visit';
+  try{const r=await fetch('/api/count',add?{method:'POST',body:add}:{});if(r.ok){seen=await r.json();people()}}catch{}})();
 speak();
 </script>
 </body>
