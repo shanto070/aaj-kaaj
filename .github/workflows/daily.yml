@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "43 1 * * *"   # 07:43 in Dhaka
   workflow_dispatch:
+    inputs:
+      mail:
+        description: Send the premium mail too
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore: [history.csv, seen.json, README.md, .gitignore]
@@ -40,7 +45,7 @@ jobs:
           git pull --rebase
           git push
       - name: Send premium mail
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.mail
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
