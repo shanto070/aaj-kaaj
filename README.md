@@ -10,6 +10,7 @@ The page is in Bangla and English. It shows remote jobs that accept applicants f
 2. `collect.py` reads the sources in `sources.json`, keeps the jobs that are open to Bangladesh, removes repeats and old posts, and sorts each job into a category from its title.
 3. `build.py` puts the result into `template.html`, and the page is published on GitHub Pages.
 4. The run commits two files: `history.csv` (how many jobs were open that day, by category) and `seen.json` (when each job first appeared). These commits are made automatically.
+5. If the owner has set the secrets `MAIL_USER`, `MAIL_PASS` and `SUBSCRIBERS`, `mail.py` sends each premium subscriber the new jobs that fit them. Subscriber details are never in this repository or its logs.
 
 If a source is down, the others still work. If fewer than 20 jobs are found, the run stops and the page from the day before stays online.
 
