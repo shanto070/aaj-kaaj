@@ -8,7 +8,10 @@ class Words(unittest.TestCase):
     def test_category(self):
         for title, want in {"Junior QA Engineer": "qa", "Data Analyst": "data", "Senior Platform Engineer, Infrastructure": "it", "Motion Designer": "design",
                             "Software Engineer Trainee": "software", "AI Systems Engineer": "software", "Accountant": "finance", "Credit Collections Lead": "finance",
-                            "Business Development Executive": "marketing", "Customer Success Associate": "support", "HR Manager": "office", "Pilot": "other"}.items():
+                            "Business Development Executive": "marketing", "Customer Success Associate": "support", "HR Manager": "office", "Pilot": "other",
+                            "Product Manager (Game)": "product", "Senior Product Marketing Manager": "marketing", "DevSecOps Engineer": "it",
+                            "Senior Business Analyst": "data", "Junior Photo Retouching Expert": "design", "Content Writer (Intern)": "marketing",
+                            "Blockchain Engineer - Bangladesh (Remote)": "software", "Team Leader (Non-Voice)": "support", "Lead Generation Specialist": "marketing"}.items():
             self.assertEqual(c.category(title), want, title)
 
     def test_fresher(self):
@@ -39,6 +42,13 @@ class Sources(unittest.TestCase):
         self.assertEqual([j["id"] for j in got], ["him:a"])
         self.assertEqual(len(calls), 2)
         self.assertEqual((got[0]["title"], got[0]["place"], got[0]["fresher"], got[0]["remote"]), ("Associate & Operations", "Bangladesh", True, True))
+
+    def test_himalayas_worldwide(self):
+        now = int(dt.datetime(2026, 12, 25, 12, tzinfo=dt.timezone.utc).timestamp())
+        row = dict(title="Solution Architect - Remote from EU", companyName="A", locationRestrictions=[], pubDate=now, applicationLink="u", guid="a")
+        pages = [[row, dict(row, title="Staff Analytics Engineer", guid="b")], []]
+        got = c.himalayas(TODAY, lambda u: {"jobs": pages.pop(0)})
+        self.assertEqual([(j["id"], j["place"]) for j in got], [("him:b", "Worldwide")])
 
     def test_boards_keep_only_bangladesh(self):
         lever = [dict(id="1", text="Analyst", categories={"location": "Dhaka", "commitment": "Full-time"}, hostedUrl="u1", createdAt=1794564239784),

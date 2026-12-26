@@ -8,24 +8,30 @@ import csv, datetime as dt, html, json, pathlib, re, sys, time, urllib.error, ur
 HERE = pathlib.Path(__file__).resolve().parent
 DHAKA = dt.timezone(dt.timedelta(hours=6))
 AGENT = "AajKaaj/1.0 (+https://github.com/shanto070/aaj-kaaj)"
-KEEP_DAYS = 7            # a dated job stays on the page this long
+KEEP_DAYS = 14           # a dated job stays on the page this long
 SEEN_DAYS = 120          # an id is forgotten this long after it was last online
 BANGLADESH = re.compile(r"bangladesh|dhaka|chattogram|chittagong|sylhet|khulna|rajshahi|gazipur|cox.?s bazar", re.I)
 
 CATEGORIES = [           # the first match wins
     ("qa", r"\bs?qa\b|quality assurance|\btest(er|ing)?\b|\bsdet\b"),
-    ("data", r"\bdata\b|analytics|business intelligence|\bbi\b|statistic"),
-    ("it", r"devops|\bsre\b|site reliability|\bcloud\b|network|infrastructure|security|sys(tem)?s? admin|\bit\b|\bict\b"),
-    ("design", r"design|\bu[ix]\b|animat|visuali[sz]er|video|motion|illustrat"),
-    ("software", r"software|developer|full.?stack|front.?end|back.?end|programmer|\bweb\b|\bandroid\b|\bios\b|flutter|"
-                 r"python|\bphp\b|\bjava\b|\.net\b|react|node|\bai\b|machine learning|\bml\b|\bcto\b|tech(nical)? lead"),
-    ("finance", r"account(ant|ing|s\b)|financ|audit|\bbank|credit|\btax\b|payroll|bookkeep|actuar"),
-    ("marketing", r"market|sales|business development|\bseo\b|content|brand|growth|partnership|account (executive|manager)|copywrit"),
-    ("support", r"customer|support|call cent|client|claims|help ?desk"),
-    ("office", r"\bhr\b|human resource|recruit|talent|admin|operation|office|coordinator|project|assistant|executive"),
+    ("product", r"product (manager|owner|analyst|lead)|scrum|\bproject|program(me)? manager|delivery lead|production manager"),
+    ("it", r"dev(sec)?ops|\bsre\b|site reliability|\bcloud\b|network|infrastructure|security|sys(tem)?s? admin|\bit\b|\bict\b|"
+           r"kubernetes|openshift|ansible|linux|platform engineer"),
+    ("data", r"\bdata\b|analytics|business intelligence|\bbi\b|statistic|(business|reporting|research) analyst"),
+    ("marketing", r"lead generation|outreach|link building|media buying|\bads\b|content|writ(er|ing)|landing page|social media"),
+    ("design", r"design|\bu[ix]\b|animat|visuali[sz]er|video|motion|illustrat|photo|artist|multimedia|creative"),
+    ("software", r"software|developer|full.?stack|front.?end|back.?end|programmer|\bweb\b|\bandroid\b|\bios\b|flutter|python|\bphp\b|\bjava\b|"
+                 r"\.net\b|react|node|\bai\b|machine learning|\bml\b|\bcto\b|chief technology|tech(nical)? lead|blockchain|middleware|"
+                 r"engineering manager|solutions? architect|automation engineer|moodle"),
+    ("finance", r"account(ant|ing|s\b)|financ|audit|\bbank|credit|\btax\b|payroll|bookkeep|actuar|internal control"),
+    ("marketing", r"market|sales|business development|\bseo\b|brand|growth|partnership|account (executive|manager|director)|copywrit|"
+                  r"communication|communit|alliances"),
+    ("support", r"customer|support|call cent|contact cent|client|claims|help ?desk|voice|\bbpo\b"),
+    ("office", r"\bhr\b|human resource|recruit|talent|admin|operation|office|coordinator|assistant|executive|tender|compliance"),
 ]
 CATEGORIES = [(k, re.compile(p, re.I)) for k, p in CATEGORIES]
 FRESHER = re.compile(r"\bintern(ship)?\b|trainee|\bjunior\b|\bjr\b|fresher|graduate|entry.level|apprentice", re.I)
+ELSEWHERE = re.compile(r"(remote|based|only|from|within)[^,]{0,12}\b(eu|emea|europe|us|usa|uk|canada|latam|india|brazil|germany)\b|\b(us|uk|eu)\b.{0,3}(only|based)", re.I)
 NOT_FRESHER = re.compile(r"\bsenior\b|\bsr\b|\blead\b|manager|head of|director|principal|\bstaff\b|chief", re.I)
 
 
@@ -97,10 +103,10 @@ def names(value):
 # Feeds of remote jobs --------------------------------------------------------------------------------------
 
 def himalayas(today, get=fetch):
-    """Remote jobs that name Bangladesh among the countries they hire from."""
+    """Remote jobs that accept people in Bangladesh, including jobs open to the whole world."""
     oldest, out = (today - dt.timedelta(days=KEEP_DAYS)).isoformat(), []
     for page in range(1, 41):
-        q = urllib.parse.urlencode({"country": "BD", "exclude_worldwide": "true", "ai_training": "hide", "sort": "recent", "page": page})
+        q = urllib.parse.urlencode({"country": "BD", "ai_training": "hide", "sort": "recent", "page": page})
         rows = get(f"https://himalayas.app/jobs/api/search?{q}").get("jobs") or []
         fresh = [r for r in rows if (day(r.get("pubDate")) or "") >= oldest]
         for r in fresh:
@@ -108,7 +114,9 @@ def himalayas(today, get=fetch):
                 continue
             level = r.get("seniority") or []
             where = names(r.get("locationRestrictions"))
-            out.append(job("him:" + r["guid"], r["title"], r["companyName"], "Bangladesh" if where == ["Bangladesh"] else "", r["applicationLink"],
+            if not where and ELSEWHERE.search(r["title"]):      # called worldwide, but the title names another region
+                continue
+            out.append(job("him:" + r["guid"], r["title"], r["companyName"], "Bangladesh" if where == ["Bangladesh"] else "" if where else "Worldwide", r["applicationLink"],
                            "Himalayas", day(r["pubDate"]), " ".join(level if isinstance(level, list) else [level]), r.get("employmentType"),
                            salary(r.get("minSalary"), r.get("maxSalary"), r.get("currency"), r.get("salaryPeriod")), True))
         if not fresh or not rows:
@@ -124,7 +132,7 @@ def jobicy(today, get=fetch):
         where = clean(r.get("jobGeo"))
         if where.lower() in ("anywhere", "worldwide") or BANGLADESH.search(where):
             kind = r.get("jobType")
-            out.append(job(f"jcy:{r['id']}", r["jobTitle"], r["companyName"], "", r["url"], "Jobicy", day(r.get("pubDate")), r.get("jobLevel") or "",
+            out.append(job(f"jcy:{r['id']}", r["jobTitle"], r["companyName"], "Worldwide", r["url"], "Jobicy", day(r.get("pubDate")), r.get("jobLevel") or "",
                            ", ".join(kind) if isinstance(kind, list) else kind,
                            salary(r.get("salaryMin"), r.get("salaryMax"), r.get("salaryCurrency"), r.get("salaryPeriod")), True))
     return out
@@ -229,14 +237,17 @@ def main():
     (HERE / "jobs.json").write_text(json.dumps({"day": today.isoformat(), "jobs": jobs}, ensure_ascii=False), "utf-8")
     seen_file.write_text(json.dumps(dict(sorted(seen.items())), indent=0) + "\n", "utf-8")
 
-    keys = [k for k, _ in CATEGORIES] + ["other"]
-    log = HERE / "history.csv"
-    rows = list(csv.reader(log.open(encoding="utf-8"))) if log.exists() else [["day", "open", "new", "fresher"] + keys]
-    rows = [r for r in rows if r[0] != today.isoformat()]
-    rows.append([today.isoformat(), len(jobs), sum(j["first"] == today.isoformat() for j in jobs), sum(j["fresher"] for j in jobs)]
-                + [sum(j["cat"] == k for j in jobs) for k in keys])
-    with log.open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f, lineterminator="\n").writerows(rows)
+    log, old = HERE / "history.csv", []
+    if log.exists():
+        with log.open(encoding="utf-8", newline="") as f:
+            old = [r for r in csv.DictReader(f) if r["day"] != today.isoformat()]
+    keys = list(dict.fromkeys(k for k, _ in CATEGORIES)) + ["other"]
+    row = {"day": today.isoformat(), "open": len(jobs), "new": sum(j["first"] == today.isoformat() for j in jobs),
+           "fresher": sum(j["fresher"] for j in jobs), **{k: sum(j["cat"] == k for j in jobs) for k in keys}}
+    with log.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, list(row), restval="", extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(old + [row])
 
 
 if __name__ == "__main__":
