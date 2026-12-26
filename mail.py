@@ -6,7 +6,7 @@ The run log is public, so no name or address is ever printed.
 import csv, datetime as dt, email.message, html, json, os, pathlib, smtplib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SITE = "https://shanto070.github.io/aaj-kaaj/"
+SITE = "https://aaj-kaaj.pages.dev/"
 LIMIT = 20
 CATS = {"software": "সফটওয়্যার", "qa": "টেস্টিং", "data": "ডেটা", "it": "আইটি ও ক্লাউড", "design": "ডিজাইন", "finance": "হিসাব ও ফাইন্যান্স",
         "marketing": "মার্কেটিং ও সেলস", "support": "কাস্টমার সাপোর্ট", "office": "এইচআর ও অফিস", "product": "প্রোডাক্ট ও প্রজেক্ট"}

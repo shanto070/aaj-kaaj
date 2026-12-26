@@ -1,6 +1,6 @@
 # Aaj Kaaj (আজ কাজ)
 
-A job list for people in Bangladesh that rebuilds itself every morning: **https://shanto070.github.io/aaj-kaaj/**
+A job list for people in Bangladesh that rebuilds itself every morning: **https://aaj-kaaj.pages.dev/**
 
 The page is in Bangla and English. It shows remote jobs that accept applicants from Bangladesh and office jobs in the country, with search, filters, a list for freshers and saved jobs. Every job links to the original post.
 
@@ -8,7 +8,7 @@ The page is in Bangla and English. It shows remote jobs that accept applicants f
 
 1. GitHub Actions starts every morning at about 7:45 in Dhaka.
 2. `collect.py` reads the sources in `sources.json`, keeps the jobs that are open to Bangladesh, removes repeats and old posts, and sorts each job into a category from its title.
-3. `build.py` puts the result into `template.html`, and the page is published on GitHub Pages.
+3. `build.py` puts the result into `template.html`, and the page is published. The commit from step 4 makes Cloudflare Pages build the public site, and the copy on GitHub Pages forwards to it.
 4. The run commits two files: `history.csv` (how many jobs were open that day, by category) and `seen.json` (when each job first appeared). These commits are made automatically.
 5. If the owner has set the secrets `MAIL_USER`, `MAIL_PASS` and `SUBSCRIBERS`, `mail.py` sends each premium subscriber the new jobs that fit them. Subscriber details are never in this repository or its logs.
 
