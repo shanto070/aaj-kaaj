@@ -2,6 +2,8 @@ name: Daily jobs
 on:
   schedule:
     - cron: "43 1 * * *"   # 07:43 in Dhaka
+    - cron: "13 3 * * *"   # 09:13, in case GitHub skipped the first one
+    - cron: "37 5 * * *"   # 11:37, last try
   workflow_dispatch:
     inputs:
       mail:
@@ -12,13 +14,30 @@ on:
     branches: [main]
     paths-ignore: [history.csv, seen.json, README.md, .gitignore]
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
 concurrency:
   group: daily
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      done: ${{ steps.today.outputs.done }}
+    steps:
+      - name: Has a scheduled run already finished today?
+        id: today
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w daily.yml -e schedule -s success --created ">=$(date -u +%F)" --json databaseId --jq length || echo 0)
+          [ "$n" -gt 0 ] && echo "done=yes" >> "$GITHUB_OUTPUT" || echo "Not yet, running now."
   update:
+    needs: check
+    if: needs.check.outputs.done != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
